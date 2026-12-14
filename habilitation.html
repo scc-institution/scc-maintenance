@@ -1,1 +1,111 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCC — Gestion des habilitations</title><link rel="stylesheet" href="assets/institution.css"><script>if(sessionStorage.getItem('sccSession')!=='1')location.replace('index.html');</script></head><body><header><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 13L32 5 56 13V42L32 57 8 42Z" fill="none" stroke="white" stroke-width="5"/><path d="M17 23L32 31 47 23V32L32 41 17 32Z" fill="white"/></svg><div><strong>SERVICE CENTRAL DE CONFORMITÉ</strong><small>DIRECTION DES INFRASTRUCTURES NUMÉRIQUES</small></div></header><nav><a href="portail.html">Accueil</a><a href="infrastructures.html">Infrastructures</a><a href="serveurs.html">Inventaire</a><a href="habilitation.html">Habilitations</a><a href="distribution.html">Distribution</a><a href="index.html" onclick="sessionStorage.removeItem('sccSession')">Déconnexion</a></nav><main><div class="tag">PORTAIL INTERNE / GESTION DES HABILITATIONS</div><h1>Gestion des habilitations</h1><section><h2 id="level">Consultation</h2><p id="info" class="status"></p></section></main><footer>SCC — ORDRE · FONCTION · CONFORMITÉ | PORTAIL DE MAINTENANCE</footer><!-- Ancienne interface : habilitation.html?niveau=1 --><script>const n=new URLSearchParams(location.search).get('niveau')??'1';const levels={'1':['Consultation','Distribution MNV — Accès refusé. Habilitation insuffisante.'],'2':['Maintenance','Distribution MNV — Autorisation administrative requise.'],'3':['Administration','Habilitation administrative reconnue.\nIdentifiant de distribution : '+['ADM','74'].join('-')]};const v=levels[n]||['Niveau inexistant','HAB-404 — Niveau d’habilitation inexistant.'];level.textContent=v[0];info.textContent=v[1];</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SCC — Gestion des habilitations
+  </title>
+  <link href="assets/institution.css" rel="stylesheet"/>
+  <script>
+   if(localStorage.getItem('sccSession')!=='1')location.replace('index.html');
+  </script>
+ </head>
+ <body>
+  <header>
+   <svg aria-hidden="true" viewbox="0 0 64 64">
+    <path d="M8 13L32 5 56 13V42L32 57 8 42Z" fill="none" stroke="white" stroke-width="5">
+    </path>
+    <path d="M17 23L32 31 47 23V32L32 41 17 32Z" fill="white">
+    </path>
+   </svg>
+   <div>
+    <strong>
+     SERVICE CENTRAL DE CONFORMITÉ
+    </strong>
+    <small>
+     DIRECTION DES INFRASTRUCTURES NUMÉRIQUES
+    </small>
+   </div>
+  </header>
+  <nav>
+   <a href="portail.html">
+    Accueil
+   </a>
+   <a href="infrastructures.html">
+    Infrastructures
+   </a>
+   <a href="serveurs.html">
+    Inventaire
+   </a>
+   <a href="habilitation.html?niveau=1">
+    Habilitations
+   </a>
+   <a href="distribution.html">
+    Distribution
+   </a>
+   <a href="index.html" onclick="['sccSession','sccGrant','sccWon'].forEach(k=&gt;localStorage.removeItem(k))">
+    Déconnexion
+   </a>
+  </nav>
+  <main>
+   <div class="tag">
+    PORTAIL INTERNE / GESTION DES HABILITATIONS
+   </div>
+   <h1>
+    Gestion des habilitations
+   </h1>
+   <section>
+    <table>
+     <tr>
+      <th>
+       Niveau
+      </th>
+      <th>
+       Fonction
+      </th>
+     </tr>
+     <tr>
+      <td>
+       01
+      </td>
+      <td>
+       Consultation
+      </td>
+     </tr>
+     <tr>
+      <td>
+       02
+      </td>
+      <td>
+       Maintenance
+      </td>
+     </tr>
+     <tr>
+      <td>
+       03
+      </td>
+      <td>
+       Administration
+      </td>
+     </tr>
+    </table>
+    <p>
+     Consultation du registre par niveau de service.
+    </p>
+    <h2 id="level">
+     Consultation
+    </h2>
+    <p class="status" id="info">
+    </p>
+   </section>
+  </main>
+  <footer>
+   SCC — ORDRE · FONCTION · CONFORMITÉ | PORTAIL DE MAINTENANCE
+  </footer>
+  <!-- Ancienne interface : habilitation.html?niveau=1 -->
+  <script>
+   if(!location.search)history.replaceState(null,'','?niveau=1'); const q=new URLSearchParams(location.search); const n=q.getAll('niveau').length===1?q.get('niveau'):'invalid';const levels={'1':['Consultation','Distribution MNV — Accès refusé. Habilitation insuffisante.'],'2':['Maintenance','Distribution MNV — Autorisation administrative requise.'],'3':['Administration','Habilitation administrative reconnue.\nIdentifiant de distribution : '+String.fromCharCode(...[65,68,77,45,55,52])]};const v=Object.hasOwn(levels,n)?levels[n]:['Niveau inexistant','HAB-404 — Niveau d’habilitation inexistant.'];level.textContent=v[0];info.textContent=v[1];
+  </script>
+ </body>
+</html>

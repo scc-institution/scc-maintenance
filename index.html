@@ -1,1 +1,74 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCC — Authentification</title><link rel="stylesheet" href="assets/institution.css"></head><body><header><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 13L32 5 56 13V42L32 57 8 42Z" fill="none" stroke="white" stroke-width="5"/><path d="M17 23L32 31 47 23V32L32 41 17 32Z" fill="white"/></svg><div><strong>SERVICE CENTRAL DE CONFORMITÉ</strong><small>DIRECTION DES INFRASTRUCTURES NUMÉRIQUES</small></div></header><main><div class="tag">PORTAIL INTERNE / AUTHENTIFICATION</div><h1>Authentification</h1><div class="notice">Accès réservé au personnel habilité. Toute session fait l'objet d'un enregistrement.</div><section><h2>Session de maintenance</h2><form id="login"><label for="ident">Identifiant</label><input id="ident" required autocomplete="off"><label for="code">Code de session</label><input id="code" type="password" required><br><button>Ouvrir la session</button></form><button class="secondary" id="source">Afficher le code source</button><p id="msg" role="status"></p><p id="fallback" hidden>Si le navigateur bloque l'ouverture, utilisez Ctrl + U pour consulter le code source de cette page.</p></section></main><footer>SCC — ORDRE · FONCTION · CONFORMITÉ | PORTAIL DE MAINTENANCE</footer><!-- TRACE DERNIÈRE SESSION : MNT-026 | code de session : 7318 --><script>document.querySelector('#login').onsubmit=e=>{e.preventDefault();if(ident.value.trim().toUpperCase()==='MNT-026'&&code.value.trim()==='7318'){sessionStorage.setItem('sccSession','1');msg.textContent='AUTH-200 — Session de maintenance authentifiée.';setTimeout(()=>location.href='portail.html',500)}else{msg.textContent='AUTH-401 — Identifiant ou code de session incorrect.';msg.className='error'}};source.onclick=()=>{fallback.hidden=false;try{window.open('view-source:'+location.href,'_blank')}catch(e){}};</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SCC — Authentification
+  </title>
+  <link href="assets/institution.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <svg aria-hidden="true" viewbox="0 0 64 64">
+    <path d="M8 13L32 5 56 13V42L32 57 8 42Z" fill="none" stroke="white" stroke-width="5">
+    </path>
+    <path d="M17 23L32 31 47 23V32L32 41 17 32Z" fill="white">
+    </path>
+   </svg>
+   <div>
+    <strong>
+     SERVICE CENTRAL DE CONFORMITÉ
+    </strong>
+    <small>
+     DIRECTION DES INFRASTRUCTURES NUMÉRIQUES
+    </small>
+   </div>
+  </header>
+  <main>
+   <div class="tag">
+    PORTAIL INTERNE / AUTHENTIFICATION
+   </div>
+   <h1>
+    Authentification
+   </h1>
+   <div class="notice">
+    Accès réservé au personnel habilité. Toute session fait l'objet d'un enregistrement.
+   </div>
+   <section>
+    <h2>
+     Session de maintenance
+    </h2>
+    <form id="login">
+     <label for="ident">
+      Identifiant
+     </label>
+     <input autocomplete="off" id="ident" required=""/>
+     <label for="code">
+      Code de session
+     </label>
+     <input id="code" required="" type="password"/>
+     <br/>
+     <button>
+      Ouvrir la session
+     </button>
+    </form>
+    <button class="secondary" id="source">
+     Consulter le code source
+    </button>
+    <p id="msg" role="status">
+    </p>
+    <p hidden="" id="fallback" tabindex="-1">
+     Appuyez sur Ctrl + U pour ouvrir le véritable code source dans un nouvel onglet.
+    </p>
+   </section>
+  </main>
+  <footer>
+   SCC — ORDRE · FONCTION · CONFORMITÉ | PORTAIL DE MAINTENANCE
+  </footer>
+  <!-- TRACE DERNIÈRE SESSION : MNT-026 | code de session : 7318 -->
+  <script>
+   document.querySelector('#login').onsubmit=async e=>{e.preventDefault();if(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ident.value.trim().toUpperCase()+'|'+code.value.trim())))).map(x=>x.toString(16).padStart(2,'0')).join('')==='d493adca12527313eaaf838872959980035f025e34f10f9d9fa9f3970e9acaab'){localStorage.setItem('sccSession','1');msg.textContent='AUTH-200 — Session de maintenance authentifiée.';setTimeout(()=>location.href='portail.html',500)}else{msg.textContent='AUTH-401 — Identifiant ou code de session incorrect.';msg.className='error'}};source.onclick=()=>{fallback.hidden=false;fallback.focus()};
+  </script>
+ </body>
+</html>

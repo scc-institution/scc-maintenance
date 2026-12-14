@@ -1,1 +1,159 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCC — Inventaire informatique</title><link rel="stylesheet" href="assets/institution.css"><script>if(sessionStorage.getItem('sccSession')!=='1')location.replace('index.html');</script></head><body><header><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 13L32 5 56 13V42L32 57 8 42Z" fill="none" stroke="white" stroke-width="5"/><path d="M17 23L32 31 47 23V32L32 41 17 32Z" fill="white"/></svg><div><strong>SERVICE CENTRAL DE CONFORMITÉ</strong><small>DIRECTION DES INFRASTRUCTURES NUMÉRIQUES</small></div></header><nav><a href="portail.html">Accueil</a><a href="infrastructures.html">Infrastructures</a><a href="serveurs.html">Inventaire</a><a href="habilitation.html">Habilitations</a><a href="distribution.html">Distribution</a><a href="index.html" onclick="sessionStorage.removeItem('sccSession')">Déconnexion</a></nav><main><div class="tag">PORTAIL INTERNE / INVENTAIRE INFORMATIQUE</div><h1>Inventaire informatique</h1><section><h2>Registre matériel</h2><table><tr><th>Équipement</th><th>Référence interne</th><th>État</th></tr><tr><td>Serveur principal</td><td>SRV-MNT-04</td><td>Actif</td></tr><tr><td>Relais secondaire</td><td>REL-MNT-02</td><td>Disponible</td></tr><tr><td>Stockage technique</td><td>STK-MNT-01</td><td>Actif</td></tr></table><p>Dernier inventaire : synchronisation terminée.</p></section></main><footer>SCC — ORDRE · FONCTION · CONFORMITÉ | PORTAIL DE MAINTENANCE</footer><!-- Photographie inventaire conservée : ressources/inventaire/PH-INV-006.jpg --><script></script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SCC — Inventaire informatique
+  </title>
+  <link href="assets/institution.css" rel="stylesheet"/>
+  <script>
+   if(localStorage.getItem('sccSession')!=='1')location.replace('index.html');
+  </script>
+ </head>
+ <body>
+  <header>
+   <svg aria-hidden="true" viewbox="0 0 64 64">
+    <path d="M8 13L32 5 56 13V42L32 57 8 42Z" fill="none" stroke="white" stroke-width="5">
+    </path>
+    <path d="M17 23L32 31 47 23V32L32 41 17 32Z" fill="white">
+    </path>
+   </svg>
+   <div>
+    <strong>
+     SERVICE CENTRAL DE CONFORMITÉ
+    </strong>
+    <small>
+     DIRECTION DES INFRASTRUCTURES NUMÉRIQUES
+    </small>
+   </div>
+  </header>
+  <nav>
+   <a href="portail.html">
+    Accueil
+   </a>
+   <a href="infrastructures.html">
+    Infrastructures
+   </a>
+   <a href="serveurs.html">
+    Inventaire
+   </a>
+   <a href="habilitation.html?niveau=1">
+    Habilitations
+   </a>
+   <a href="distribution.html">
+    Distribution
+   </a>
+   <a href="index.html" onclick="['sccSession','sccGrant','sccWon'].forEach(k=&gt;localStorage.removeItem(k))">
+    Déconnexion
+   </a>
+  </nav>
+  <main>
+   <div class="tag">
+    PORTAIL INTERNE / INVENTAIRE INFORMATIQUE
+   </div>
+   <h1>
+    Inventaire informatique
+   </h1>
+   <section>
+    <h2>
+     Registre matériel
+    </h2>
+    <table>
+     <tr>
+      <th>
+       Équipement
+      </th>
+      <th>
+       Référence interne
+      </th>
+      <th>
+       État
+      </th>
+     </tr>
+     <tr>
+      <td>
+       Serveur principal
+      </td>
+      <td>
+       SRV-MNT-04
+      </td>
+      <td>
+       Actif
+      </td>
+     </tr>
+     <tr>
+      <td>
+       Relais secondaire
+      </td>
+      <td>
+       REL-MNT-02
+      </td>
+      <td>
+       Disponible
+      </td>
+     </tr>
+     <tr>
+      <td>
+       Stockage technique
+      </td>
+      <td>
+       STK-MNT-01
+      </td>
+      <td>
+       Actif
+      </td>
+     </tr>
+     <tr>
+      <td>
+       Console de supervision
+      </td>
+      <td>
+       CNS-MNT-03
+      </td>
+      <td>
+       Actif
+      </td>
+     </tr>
+     <tr>
+      <td>
+       Commutateur réseau
+      </td>
+      <td>
+       NET-MNT-05
+      </td>
+      <td>
+       Actif
+      </td>
+     </tr>
+     <tr>
+      <td>
+       Unité de sauvegarde
+      </td>
+      <td>
+       BKP-MNT-07
+      </td>
+      <td>
+       Disponible
+      </td>
+     </tr>
+    </table>
+    <p>
+     Dernier inventaire : synchronisation terminée.
+    </p>
+    <p>
+     Les photographies d’identification sont conservées dans les ressources de la page.
+    </p>
+    <!-- Archive technique : ressource non affichée dans le registre -->
+    <a hidden="" href="ressources/inventaire/PH-INV-006.jpg">
+     Archive originale
+    </a>
+   </section>
+  </main>
+  <footer>
+   SCC — ORDRE · FONCTION · CONFORMITÉ | PORTAIL DE MAINTENANCE
+  </footer>
+  <script>
+  </script>
+ </body>
+</html>
